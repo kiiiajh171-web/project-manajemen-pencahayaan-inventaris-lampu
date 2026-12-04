@@ -25,3 +25,9 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Object file
+*.o
+
+# Ada Library Information
+*.ali
