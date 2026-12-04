@@ -1,0 +1,975 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ==========================================================================
+   LUMINA — tema antarmuka: tenang, hangat, dan natural
+   Dimuat setelah Bootstrap agar konsisten di seluruh halaman.
+   ========================================================================== */
+
+:root {
+    --lumina-ivory: #faf8f5;
+    --lumina-surface: #f8f7f4;
+    --lumina-white: #ffffff;
+    --lumina-canvas: #f5f1ea;
+    --lumina-sidebar: #f4f1eb;
+    --lumina-gold: #d97706;
+    --lumina-gold-deep: #b45309;
+    --lumina-gold-soft: #fdf1dc;
+    --lumina-gold-border: #efd9b4;
+    --lumina-amber-border: #e8cda6;
+    --lumina-card-ivory: #fffdf9;
+    --lumina-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --lumina-interior: url('/images/lumina-interior-bg.svg');
+    --lumina-charcoal: #1f2937;
+    --lumina-muted: #6b7280;
+    --lumina-subtle: #9ca3af;
+    --lumina-border: #ece8e1;
+    --lumina-border-strong: #ded8ce;
+    --lumina-green: #166534;
+    --lumina-green-soft: #e8f4ec;
+    --lumina-red: #b42318;
+    --lumina-red-soft: #fcecea;
+    --lumina-shadow: 0 1px 2px rgba(31, 41, 55, 0.04), 0 12px 32px rgba(31, 41, 55, 0.07);
+    --lumina-radius: 16px;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: var(--lumina-canvas);
+    color: var(--lumina-charcoal);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Wordmark tipis dan elegan, dipakai login maupun ruang kerja */
+.lumina-wordmark {
+    font-family: var(--lumina-serif);
+    font-weight: 300;
+    letter-spacing: .17em;
+    white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Layout ruang kerja
+   -------------------------------------------------------------------------- */
+
+.sidebar.lumina-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 252px;
+    background: var(--lumina-sidebar);
+    border-right: 1px solid var(--lumina-border);
+    padding: 24px 16px 20px;
+    z-index: 1040;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+}
+
+.lumina-sidebar-brand {
+    padding: 4px 10px 22px;
+}
+
+.lumina-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #4b5563;
+    text-decoration: none;
+    padding: 10px 12px;
+    margin-bottom: 0;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lumina-nav-link:hover {
+    background: var(--lumina-surface);
+    color: var(--lumina-charcoal);
+}
+
+.lumina-nav-link.active {
+    background: var(--lumina-gold-soft);
+    color: var(--lumina-gold-deep);
+    font-weight: 600;
+}
+
+.lumina-nav-mark {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.4;
+    flex-shrink: 0;
+}
+
+.lumina-nav-link.active .lumina-nav-mark {
+    background: var(--lumina-gold);
+    opacity: 1;
+}
+
+.main.lumina-main {
+    min-height: 100vh;
+    margin-left: 252px;
+}
+
+.lumina-topbar {
+    min-height: 72px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--lumina-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 32px;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.lumina-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.lumina-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--lumina-border-strong);
+    border-radius: 10px;
+    background: var(--lumina-white);
+    color: var(--lumina-charcoal);
+    font-size: 17px;
+    line-height: 1;
+}
+
+.lumina-toggle:hover {
+    background: var(--lumina-surface);
+}
+
+.lumina-topbar-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lumina-subtle);
+    white-space: nowrap;
+}
+
+.lumina-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lumina-icon-button {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--lumina-border-strong);
+    border-radius: 10px;
+    background: var(--lumina-white);
+    color: #4b5563;
+}
+
+.lumina-icon-button:hover,
+.lumina-icon-button:focus {
+    background: var(--lumina-surface);
+    color: var(--lumina-charcoal);
+}
+
+.lumina-icon-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+.lumina-notification-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border: 2px solid var(--lumina-white);
+    border-radius: 999px;
+    background: var(--lumina-gold);
+    color: var(--lumina-white);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 14px;
+    text-align: center;
+}
+
+.lumina-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--lumina-charcoal);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.lumina-profile:hover,
+.lumina-profile:focus {
+    background: var(--lumina-surface);
+}
+
+.lumina-profile svg {
+    width: 14px;
+    height: 14px;
+    color: var(--lumina-subtle);
+}
+
+.lumina-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--lumina-gold-soft);
+    color: var(--lumina-gold-deep);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.lumina-notification-menu,
+.lumina-profile-menu {
+    border: 1px solid var(--lumina-border);
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(31, 41, 55, 0.12);
+    padding: 6px;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.lumina-notification-menu {
+    width: 280px;
+}
+
+.lumina-notification-menu .dropdown-item-text {
+    white-space: normal;
+    padding: 6px 10px;
+}
+
+.lumina-profile-menu form {
+    margin: 0;
+}
+
+.lumina-profile-menu .dropdown-item,
+.lumina-notification-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: var(--lumina-charcoal);
+}
+
+.lumina-profile-menu .dropdown-item svg {
+    width: 16px;
+    height: 16px;
+    color: var(--lumina-muted);
+}
+
+.lumina-profile-menu .dropdown-item:hover,
+.lumina-profile-menu .dropdown-item:focus,
+.lumina-notification-menu .dropdown-item:hover,
+.lumina-notification-menu .dropdown-item:focus {
+    background: var(--lumina-gold-soft);
+    color: var(--lumina-gold-deep);
+}
+
+.lumina-profile-menu .dropdown-header,
+.lumina-notification-menu .dropdown-header {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lumina-subtle);
+    padding: 8px 10px 6px;
+}
+
+.lumina-profile-menu .dropdown-divider,
+.lumina-notification-menu .dropdown-divider {
+    border-color: var(--lumina-border);
+    margin: 6px 4px;
+}
+
+@media (max-width: 575px) {
+    .lumina-profile-name {
+        display: none;
+    }
+
+    .lumina-notification-menu {
+        width: min(280px, calc(100vw - 32px));
+    }
+}
+
+.lumina-content {
+    padding: 32px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    body.sidebar-collapsed .sidebar.lumina-sidebar {
+        transform: translateX(-100%);
+    }
+
+    body.sidebar-collapsed .main.lumina-main {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .sidebar.lumina-sidebar {
+        width: 236px;
+        transform: translateX(-100%);
+        box-shadow: 10px 0 30px rgba(31, 41, 55, 0.08);
+    }
+
+    .sidebar.lumina-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main.lumina-main {
+        margin-left: 0;
+    }
+
+    .lumina-topbar {
+        padding: 0 16px;
+    }
+
+    .lumina-content {
+        padding: 20px 16px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Judul halaman, kartu, dan metrik
+   -------------------------------------------------------------------------- */
+
+.lumina-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+}
+
+.lumina-page-title {
+    font-family: var(--lumina-serif);
+    font-size: 29px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    margin: 0;
+    color: var(--lumina-charcoal);
+}
+
+.lumina-page-subtitle {
+    font-size: 14px;
+    color: var(--lumina-muted);
+    margin: 6px 0 0;
+}
+
+.lumina-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lumina-gold);
+}
+
+.lumina-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.card,
+.lumina-card {
+    background: var(--lumina-white);
+    border: 1px solid var(--lumina-border);
+    border-radius: var(--lumina-radius);
+    box-shadow: var(--lumina-shadow);
+}
+
+.card.shadow-sm,
+.card.shadow {
+    box-shadow: var(--lumina-shadow) !important;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.lumina-metric {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.lumina-metric-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--lumina-muted);
+}
+
+.lumina-metric-value {
+    font-family: var(--lumina-serif);
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.2;
+    margin-top: 6px;
+    color: var(--lumina-charcoal);
+}
+
+.lumina-metric-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--lumina-gold-soft);
+    color: var(--lumina-gold-deep);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.lumina-metric-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Tombol
+   -------------------------------------------------------------------------- */
+
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-sm {
+    padding: 6px 11px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+.btn-primary,
+.btn-warning {
+    background: var(--lumina-gold);
+    border-color: var(--lumina-gold);
+    color: var(--lumina-white);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-warning:hover,
+.btn-warning:focus {
+    background: var(--lumina-gold-deep);
+    border-color: var(--lumina-gold-deep);
+    color: var(--lumina-white);
+}
+
+.btn-outline-primary {
+    color: var(--lumina-gold-deep);
+    border-color: var(--lumina-gold-border);
+    background: transparent;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background: var(--lumina-gold);
+    border-color: var(--lumina-gold);
+    color: var(--lumina-white);
+}
+
+.btn-outline-secondary {
+    color: #4b5563;
+    border-color: var(--lumina-border-strong);
+    background: transparent;
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+    background: var(--lumina-surface);
+    color: var(--lumina-charcoal);
+    border-color: var(--lumina-border-strong);
+}
+
+.btn-outline-danger {
+    color: var(--lumina-red);
+    border-color: #f0c9c4;
+    background: transparent;
+}
+
+.btn-outline-danger:hover,
+.btn-outline-danger:focus {
+    background: var(--lumina-red-soft);
+    border-color: #e8a9a1;
+    color: #9a1f16;
+}
+
+.btn-danger {
+    background: var(--lumina-red);
+    border-color: var(--lumina-red);
+}
+
+.btn-success {
+    background: var(--lumina-green);
+    border-color: var(--lumina-green);
+}
+
+.btn-link {
+    color: var(--lumina-gold-deep);
+}
+
+/* --------------------------------------------------------------------------
+   Tabel data
+   -------------------------------------------------------------------------- */
+
+.table {
+    --bs-table-bg: transparent;
+    color: var(--lumina-charcoal);
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.table > :not(caption) > * > * {
+    padding: 14px 16px;
+    border-bottom-color: var(--lumina-border);
+}
+
+.table thead th,
+.table > thead > tr > th {
+    background: var(--lumina-surface) !important;
+    color: var(--lumina-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--lumina-border);
+    white-space: nowrap;
+}
+
+.table-hover > tbody > tr:hover > * {
+    background: #fdfbf8;
+}
+
+.table-sm > :not(caption) > * > * {
+    padding: 10px 14px;
+}
+
+.lumina-specs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.lumina-spec {
+    display: inline-flex;
+    align-items: center;
+    background: var(--lumina-surface);
+    border: 1px solid var(--lumina-border);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4b5563;
+    white-space: nowrap;
+}
+
+.lumina-stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.lumina-stock-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.lumina-stock.is-safe {
+    background: var(--lumina-green-soft);
+    color: var(--lumina-green);
+}
+
+.lumina-stock.is-low {
+    background: var(--lumina-red-soft);
+    color: var(--lumina-red);
+}
+
+.lumina-actions-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+/* --------------------------------------------------------------------------
+   Badge status (menggantikan warna bawaan Bootstrap yang tajam)
+   -------------------------------------------------------------------------- */
+
+.badge {
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.text-bg-success {
+    background-color: var(--lumina-green-soft) !important;
+    color: var(--lumina-green) !important;
+}
+
+.text-bg-warning {
+    background-color: var(--lumina-gold-soft) !important;
+    color: #92400e !important;
+}
+
+.text-bg-danger {
+    background-color: var(--lumina-red-soft) !important;
+    color: var(--lumina-red) !important;
+}
+
+.text-bg-secondary {
+    background-color: #f1eee9 !important;
+    color: #4b5563 !important;
+}
+
+.text-bg-primary,
+.text-bg-info {
+    background-color: var(--lumina-gold-soft) !important;
+    color: var(--lumina-gold-deep) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Formulir, alert, dan navigasi halaman
+   -------------------------------------------------------------------------- */
+
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4b5563;
+    margin-bottom: 6px;
+}
+
+.form-control,
+.form-select {
+    border: 1px solid var(--lumina-border-strong);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--lumina-charcoal);
+    background-color: var(--lumina-white);
+}
+
+.form-control::placeholder {
+    color: #b0a99f;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--lumina-gold);
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.12);
+    color: var(--lumina-charcoal);
+}
+
+.form-select:focus {
+    border-color: var(--lumina-gold);
+}
+
+.form-control-sm,
+.form-select-sm {
+    padding: 7px 11px;
+    font-size: 13px;
+}
+
+.form-check-input {
+    border-color: var(--lumina-border-strong);
+}
+
+.form-check-input:checked {
+    background-color: var(--lumina-gold);
+    border-color: var(--lumina-gold);
+}
+
+.form-check-input:focus {
+    border-color: var(--lumina-gold);
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.12);
+}
+
+.alert {
+    border-radius: 12px;
+    border: 1px solid transparent;
+    padding: 14px 18px;
+    font-size: 14px;
+}
+
+.alert-success {
+    background: #eaf5ee;
+    border-color: #d3e9da;
+    color: #166534;
+}
+
+.alert-danger {
+    background: #fdecea;
+    border-color: #f6d6d1;
+    color: #991b1b;
+}
+
+.alert-warning {
+    background: #fdf3df;
+    border-color: #f5e2bc;
+    color: #92400e;
+}
+
+.lumina-alerts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.lumina-alerts .alert {
+    margin-bottom: 0;
+}
+
+.pagination {
+    gap: 4px;
+}
+
+.page-link {
+    color: #4b5563;
+    background: var(--lumina-white);
+    border: 1px solid var(--lumina-border);
+    border-radius: 8px !important;
+    margin: 0 2px;
+}
+
+.page-link:hover {
+    background: var(--lumina-surface);
+    color: var(--lumina-charcoal);
+}
+
+.page-item.active .page-link {
+    background: var(--lumina-gold);
+    border-color: var(--lumina-gold);
+    color: var(--lumina-white);
+}
+
+.page-item.disabled .page-link {
+    color: #b6b0a7;
+}
+
+.modal-content {
+    background: var(--lumina-white);
+    border: 1px solid var(--lumina-border);
+    border-radius: 18px;
+    box-shadow: 0 24px 64px rgba(31, 41, 55, 0.16);
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--lumina-border);
+}
+
+/* --------------------------------------------------------------------------
+   Halaman masuk
+   -------------------------------------------------------------------------- */
+
+.lumina-login-page {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 32px 16px;
+    overflow: hidden;
+    background:
+        linear-gradient(180deg, rgba(255, 253, 249, 0.58) 0%, rgba(245, 241, 234, 0.84) 100%),
+        var(--lumina-interior) center center / cover no-repeat,
+        var(--lumina-canvas);
+}
+
+.lumina-login-page::before,
+.lumina-login-page::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.lumina-login-page::before {
+    width: 540px;
+    height: 540px;
+    top: -200px;
+    right: -150px;
+    background: radial-gradient(circle, rgba(217, 119, 6, 0.08), rgba(217, 119, 6, 0) 68%);
+}
+
+.lumina-login-page::after {
+    width: 420px;
+    height: 420px;
+    bottom: -190px;
+    left: -130px;
+    background: radial-gradient(circle, rgba(217, 119, 6, 0.05), rgba(217, 119, 6, 0) 70%);
+}
+
+.lumina-login-card {
+    position: relative;
+    width: min(430px, 100%);
+    background: var(--lumina-card-ivory);
+    border: 1px solid rgba(217, 119, 6, 0.14);
+    border-radius: 24px;
+    padding: 40px 36px;
+    box-shadow: 0 2px 4px rgba(31, 41, 55, 0.03), 0 28px 72px rgba(31, 41, 55, 0.12);
+}
+
+.lumina-login-brand {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+
+.lumina-login-brand img {
+    width: 56px;
+    height: 56px;
+}
+
+.lumina-login-title {
+    font-family: var(--lumina-serif);
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-align: center;
+    margin: 20px 0 6px;
+    color: var(--lumina-charcoal);
+}
+
+.lumina-login-subtitle {
+    font-size: 14px;
+    color: var(--lumina-muted);
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.lumina-field {
+    margin-bottom: 18px;
+}
+
+.lumina-field .form-control {
+    padding: 12px 14px;
+    border: 1px solid var(--lumina-amber-border);
+    background: #fffefa;
+    border-radius: 10px;
+    box-shadow: inset 0 1px 2px rgba(217, 119, 6, 0.03);
+}
+
+.lumina-field .form-control:focus {
+    border-color: var(--lumina-gold);
+    background: var(--lumina-white);
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+}
+
+.lumina-login-input .form-control {
+    border-radius: 10px 0 0 10px;
+    border-right: 0;
+}
+
+.lumina-login-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--lumina-amber-border);
+    border-left: 0;
+    border-radius: 0 10px 10px 0;
+    background: #fff9ef;
+    color: var(--lumina-gold-deep);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 13px;
+}
+
+.lumina-login-toggle .lumina-eye {
+    width: 16px;
+    height: 16px;
+}
+
+.lumina-login-toggle:hover,
+.lumina-login-toggle:focus {
+    background: var(--lumina-gold-soft);
+    color: var(--lumina-gold-deep);
+}
+
+.lumina-login-submit {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(180deg, #e2870f 0%, var(--lumina-gold) 100%);
+    border-color: var(--lumina-gold);
+    color: var(--lumina-white);
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    margin-top: 6px;
+    box-shadow: 0 8px 18px rgba(217, 119, 6, 0.18);
+}
+
+.lumina-login-submit:hover,
+.lumina-login-submit:focus {
+    background: var(--lumina-gold-deep);
+    border-color: var(--lumina-gold-deep);
+    color: var(--lumina-white);
+}
+
+.lumina-login-footnote {
+    text-align: center;
+    font-size: 12px;
+    color: var(--lumina-subtle);
+    margin: 24px 0 0;
+}
+
+@media (max-width: 480px) {
+    .lumina-login-card {
+        padding: 30px 22px;
+        border-radius: 18px;
+    }
+}

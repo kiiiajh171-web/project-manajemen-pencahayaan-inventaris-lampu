@@ -1,0 +1,24 @@
+@extends('layouts.admin')
+@section('title', 'Laporan')
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-3"><div><h3 class="mb-0">Laporan Penjualan</h3><small class="text-secondary">Filter dan cetak laporan transaksi</small></div><div class="d-flex gap-2"><a href="{{ route('payments.report') }}" class="btn btn-outline-primary">Laporan Pembayaran</a><a href="{{ route('reports.stock') }}" class="btn btn-outline-primary">Laporan Stok</a><button class="btn btn-outline-secondary" onclick="window.print()">Cetak Laporan</button></div></div>
+
+<div class="row g-3 mb-3">
+    <div class="col-6 col-md-3"><div class="card shadow-sm p-3 h-100"><small class="text-secondary">Transaksi Selesai</small><h3 class="mb-0">{{ $completedCount }}</h3></div></div>
+    <div class="col-6 col-md-3"><div class="card shadow-sm p-3 h-100"><small class="text-secondary">Pendapatan Selesai</small><h4 class="mb-0">Rp {{ number_format($completedRevenue, 0, ',', '.') }}</h4></div></div>
+    <div class="col-6 col-md-3"><div class="card shadow-sm p-3 h-100"><small class="text-secondary">Menunggu Pembayaran</small><h3 class="mb-0 text-warning">{{ $pendingCount }}</h3></div></div>
+    <div class="col-6 col-md-3"><div class="card shadow-sm p-3 h-100"><small class="text-secondary">Nominal Menunggu</small><h4 class="mb-0 text-warning">Rp {{ number_format($pendingAmount, 0, ',', '.') }}</h4></div></div>
+</div>
+
+@if($sales->isEmpty() && $pendingSales->isNotEmpty())
+    <div class="alert alert-warning">
+        Belum ada transaksi selesai pada periode ini. {{ $pendingCount }} invoice masih menunggu pembayaran dan tercantum pada tabel di bawah.
+    </div>
+@endif
+<form class="card shadow-sm p-3 mb-3" method="GET"><div class="row g-2"><div class="col-md-4"><label class="form-label">Tanggal Mulai</label><input type="date" name="start_date" class="form-control" value="{{ $start }}"></div><div class="col-md-4"><label class="form-label">Tanggal Selesai</label><input type="date" name="end_date" class="form-control" value="{{ $end }}"></div><div class="col-md-4 d-flex align-items-end"><button class="btn btn-primary w-100">Tampilkan</button></div></div></form>
+<div class="row g-3"><div class="col-lg-8"><div class="card shadow-sm"><div class="table-responsive"><table class="table table-hover mb-0"><thead class="table-light"><tr><th>Invoice</th><th>Tanggal</th><th>Pelanggan</th><th>Total</th></tr></thead><tbody>@forelse($sales as $sale)<tr><td>{{ $sale->invoice_number }}</td><td>{{ $sale->sale_date->format('d/m/Y') }}</td><td>{{ $sale->customer_name ?: 'Umum' }}</td><td>Rp {{ number_format($sale->total,0,',','.') }}</td></tr>@empty<tr><td colspan="4" class="text-center py-4 text-secondary">Tidak ada transaksi pada periode ini.</td></tr>@endforelse</tbody></table></div></div></div>
+<div class="col-lg-4"><div class="card shadow-sm"><div class="card-body"><h5>Produk Terlaris</h5><div class="table-responsive"><table class="table table-sm mb-0"><thead><tr><th>Produk</th><th>Terjual</th><th>Pendapatan</th></tr></thead><tbody>@forelse($bestSelling as $item)<tr><td>{{ $item->lamp->name }}</td><td>{{ $item->total_quantity }}</td><td>Rp {{ number_format($item->revenue,0,',','.') }}</td></tr>@empty<tr><td colspan="3" class="text-secondary text-center">Belum ada data.</td></tr>@endforelse</tbody></table></div></div></div></div></div>
+<div class="card shadow-sm mt-3"><div class="card-body"><h5>Riwayat Stok</h5><div class="table-responsive"><table class="table table-sm mb-0"><thead><tr><th>Tanggal</th><th>Produk</th><th>Jenis</th><th>Jumlah</th><th>Stok</th></tr></thead><tbody>@forelse($stockTransactions as $transaction)<tr><td>{{ $transaction->transaction_date->format('d/m/Y') }}</td><td>{{ $transaction->lamp->name }}</td><td>{{ strtoupper($transaction->type) }}</td><td>{{ $transaction->quantity }}</td><td>{{ $transaction->stock_before }} → {{ $transaction->stock_after }}</td></tr>@empty<tr><td colspan="5" class="text-center text-secondary">Belum ada riwayat.</td></tr>@endforelse</tbody></table></div></div></div>
+
+<div class="card shadow-sm mt-3"><div class="card-body"><h5>Transaksi Menunggu Pembayaran</h5><small class="text-secondary">Nominal ini belum dihitung sebagai pendapatan selesai.</small><div class="table-responsive"><table class="table table-sm mb-0"><thead><tr><th>Invoice</th><th>Tanggal</th><th>Pelanggan</th><th>Nominal</th><th>Status</th></tr></thead><tbody>@forelse($pendingSales as $sale)<tr><td>{{ $sale->invoice_number }}</td><td>{{ $sale->sale_date->format('d/m/Y H:i') }}</td><td>{{ $sale->customer_name ?: 'Umum' }}</td><td>Rp {{ number_format($sale->total,0,',','.') }}</td><td><span class="badge text-bg-warning">Menunggu</span></td></tr>@empty<tr><td colspan="5" class="text-center text-secondary">Tidak ada transaksi menunggu pembayaran.</td></tr>@endforelse</tbody></table></div></div></div>
+@endsection

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Interior ruangan hangat dengan lampu gantung dan meja kayu">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9F4EC"/>
+      <stop offset="1" stop-color="#EDE2D3"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9D2AC"/>
+      <stop offset="1" stop-color="#D4B183"/>
+    </linearGradient>
+    <radialGradient id="lampGlow">
+      <stop offset="0" stop-color="#FFE7AE" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#F6CB7D" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#F6CB7D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="windowLight">
+      <stop offset="0" stop-color="#FFFDF7" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette">
+      <stop offset=".55" stop-color="#1F2937" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1F2937" stop-opacity=".10"/>
+    </radialGradient>
+    <filter id="roomBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <filter id="tableBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#wall)"/>
+
+  <g filter="url(#roomBlur)">
+    <!-- cahaya jendela di kiri -->
+    <ellipse cx="120" cy="330" rx="420" ry="430" fill="url(#windowLight)"/>
+    <rect x="-60" y="70" width="360" height="520" rx="24" fill="#FFFDF6" opacity=".62"/>
+    <path d="M150 70v520M-60 330h360" stroke="#E7DCCB" stroke-width="14" opacity=".55"/>
+
+    <!-- lampu gantung hangat -->
+    <g>
+      <rect x="1048" y="0" width="6" height="176" fill="#AC8D64" opacity=".6"/>
+      <ellipse cx="1051" cy="232" rx="210" ry="205" fill="url(#lampGlow)"/>
+      <path d="M968 206q83 104 166 0z" fill="#C79A5C" opacity=".62"/>
+      <ellipse cx="1051" cy="207" rx="42" ry="14" fill="#FFE9B8" opacity=".9"/>
+    </g>
+    <g>
+      <rect x="1372" y="0" width="5" height="112" fill="#AC8D64" opacity=".55"/>
+      <ellipse cx="1374" cy="158" rx="150" ry="150" fill="url(#lampGlow)"/>
+      <path d="M1322 140q52 70 104 0z" fill="#C79A5C" opacity=".5"/>
+      <ellipse cx="1374" cy="141" rx="27" ry="10" fill="#FFE9B8" opacity=".85"/>
+    </g>
+    <g>
+      <rect x="742" y="0" width="5" height="142" fill="#AC8D64" opacity=".45"/>
+      <ellipse cx="744" cy="186" rx="140" ry="140" fill="url(#lampGlow)" opacity=".7"/>
+      <path d="M700 173q44 60 88 0z" fill="#C79A5C" opacity=".42"/>
+    </g>
+
+    <!-- bayangan furnitur minimal -->
+    <rect x="1230" y="430" width="250" height="310" rx="28" fill="#E4D6C2" opacity=".55"/>
+    <rect x="180" y="480" width="240" height="250" rx="110" fill="#E8DCCB" opacity=".5"/>
+  </g>
+
+  <!-- meja kayu terang di latar depan -->
+  <g filter="url(#tableBlur)">
+    <path d="M-40 772Q800 706 1640 772L1640 1040H-40Z" fill="url(#wood)" opacity=".95"/>
+    <path d="M-40 806Q800 742 1640 806" fill="none" stroke="#F6E3C4" stroke-width="14" opacity=".48"/>
+    <path d="M-40 872Q800 812 1640 872" fill="none" stroke="#B98F5F" stroke-width="6" opacity=".16"/>
+    <ellipse cx="1050" cy="828" rx="220" ry="30" fill="#FFE6AE" opacity=".30"/>
+    <ellipse cx="1374" cy="800" rx="120" ry="20" fill="#FFE6AE" opacity=".22"/>
+  </g>
+
+  <rect width="1600" height="1000" fill="url(#vignette)"/>
+</svg>
